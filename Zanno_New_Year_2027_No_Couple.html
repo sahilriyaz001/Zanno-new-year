@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>Happy New Year 2027, Zanno ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,serif}
+body{min-height:100vh;overflow:hidden;color:#fff4ef;background:radial-gradient(ellipse at 50% 100%,#40102f 0,#160b20 48%,#070711 100%);display:grid;place-items:center}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff8df;box-shadow:0 0 8px #fff;animation:blink 2s infinite alternate}
+@keyframes blink{to{opacity:.2;transform:scale(.5)}}
+.firework{position:absolute;width:5px;height:5px;border-radius:50%;background:transparent;animation:burst 2.8s ease-out infinite}
+.firework:before,.firework:after{content:"";position:absolute;inset:-42px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffd78c 0 2deg,transparent 2deg 15deg);mask:radial-gradient(circle,transparent 0 8%,#000 10% 12%,transparent 14% 100%);filter:drop-shadow(0 0 5px #ffb45f)}
+.firework:after{transform:rotate(8deg);filter:drop-shadow(0 0 6px #ff4f9a);opacity:.8}
+@keyframes burst{0%{transform:scale(.05);opacity:0}15%{opacity:1}65%{transform:scale(1.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.wrap{position:relative;z-index:2;width:min(92vw,540px);padding:28px 22px;text-align:center}
+.panel{border:1px solid rgba(255,211,164,.48);border-radius:30px;padding:clamp(28px,7vw,48px) 20px;background:linear-gradient(145deg,rgba(31,12,32,.88),rgba(10,9,22,.85));box-shadow:0 0 55px #ff4f9a22,inset 0 0 40px #ffb45f0c;backdrop-filter:blur(7px)}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e9c99d}
+h1{font-size:clamp(42px,11vw,68px);line-height:1.04;font-weight:normal;margin:18px 0 8px;color:#ffe5bf;text-shadow:0 0 18px #ffb45f88}
+.year{font: bold clamp(42px,12vw,72px) Arial,sans-serif;letter-spacing:.08em;color:#ffc66f;text-shadow:0 0 8px #ffb45f,0 0 28px #ff8c48}
+.heartline{font-size:30px;letter-spacing:9px;color:#ff5c9d;text-shadow:0 0 15px #ff4f9a;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+.intro{color:#e8d3df;font:14px/1.7 Arial,sans-serif;max-width:370px;margin:18px auto}
+button{border:1px solid #ffd49c;border-radius:99px;padding:15px 25px;background:linear-gradient(110deg,#ffe0aa,#e6a2a6);color:#321125;font: bold 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 25px #ffb45f44}
+.message{display:none;margin:24px auto 0;max-width:390px;color:#fff0e9;font-size:17px;line-height:1.8;animation:fade .8s ease both}
+.message.show{display:block}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.signature{color:#ffb6d2;font-style:italic}
+.footer{margin-top:26px;color:#b89aa9;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.float{position:fixed;bottom:-40px;color:#ff6ca7;text-shadow:0 0 12px #ff4f9a;animation:floatup linear infinite;pointer-events:none}
+@keyframes floatup{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main class="wrap">
+<section class="panel">
+<div class="kicker">A little midnight magic for</div>
+<h1>Zanno</h1>
+<div class="year">2027</div>
+<div class="heartline">♡ ♥ ♡</div>
+<p class="intro">A new year, a fresh chapter, and a thousand little reasons to smile.</p>
+<button id="open" type="button">Tap to open your wish ✨</button>
+<div class="message" id="msg" aria-live="polite">
+<strong>Happy New Year, Zanno! ❤️</strong><br>
+May your days sparkle with happiness, your dreams find their way to you, and your heart always have a reason to smile. I hope 2027 brings you beautiful memories, endless love and everything good you deserve.
+<p class="signature">You make my world a little brighter. ♥</p>
+</div>
+<div class="footer">With love · 01 January 2027</div>
+</section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<45;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';sky.appendChild(s)}
+for(let i=0;i<7;i++){let f=document.createElement('i');f.className='firework';f.style.left=(10+Math.random()*80)+'%';f.style.top=(8+Math.random()*55)+'%';f.style.animationDelay=(Math.random()*2.8)+'s';sky.appendChild(f)}
+function heart(){let h=document.createElement('span');h.className='float';h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'%';h.style.fontSize=(15+Math.random()*20)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';sky.appendChild(h);setTimeout(()=>h.remove(),14000)}
+setInterval(heart,650);
+document.getElementById('open').addEventListener('click',()=>{document.getElementById('msg').classList.add('show');document.getElementById('open').textContent='A wish just for you ♥';});
+</script>
+</body>
+</html>
